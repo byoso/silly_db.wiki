@@ -12,6 +12,7 @@ import os
 from silly_db.db import DB
 
 # the base directory is absolutely needed, otherwise your app will work fine in development, but will crash on deployment.
+# the 'file' and 'migrations_dir' are relative to this base directory.
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 # Database initialized here
@@ -23,3 +24,82 @@ db = DB(
 db.migrate_all()
 ```
 In your database/migrations directory, you will find 2 .sql files, that are the migrations. I wont explain SQL here of course, you will find plenty of ressources on the web.
+
+## Creating the models
+The string in argument passed to db.model() refers simply to the name of an sql table created within the migration files.
+
+```python
+Cat = db.model("cat")
+Person = db.model("person")
+```
+## Queries
+Try this in you main.py, and print the result.
+
+### Some simpliest queries
+```python
+# try to print this, it will give you 'Selection' objects
+all_cats = Cat.all()
+oldest_persons = Person.filter("age>40") # the condition is exactly what a sql "WHERE <condition>" is.
+
+# this will give you a SelectionItem object:
+a_cat = Cat.get_id(2)
+```
+A Selection is an iterable collection of SelectionItem
+
+### A powerful query with db.select()
+db.select() allows you to perform a SELECT SQL query, it also returns a Selection full of SelectionItem objects:
+```python
+db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
+```
+
+### Combinating results(more advanced)
+```python
+a_cat = Cat.get_id(2)
+his_owner = Person.get_id(a_cat.owner_id)
+# combination:
+cat_owner = a_cat.fusion_in("owner", his_owner) # I explain that just down here
+the_owner_is_now = cat_owner.owner # and it is still a SelectionItem
+```
+*Explaination*:
+something = an_item.fusion_in("the_new_attribute_storing_the_item_to_include", the_item_to_include)
+
+## Displaying datas from Selection and SelectionItem, attributes or JSON
+The attributes of a SelectionItem are the columns from the database:
+```python
+print(a_cat.name)
+>>> 'Toto'
+print(a_cat.id)
+>>> 2
+```
+But Selection and SelectionItem objects can also provide a json render:
+```python
+a_cat_dictionary = a_cat.jsonify()
+all_cats_list_of_dictionary = all_cats.jsonify()
+
+combination_can_be_jsonified_to = cat_owner.jsonify()
+
+```
+## Create, Update, Delete items in the database
+
+### Create
+```python
+Person.insert(name="Vanina", age=12) # doesn't need the 'id' as we defined it as NOT NULL AUTOINCREMENT PRIMARY KEY in the migration files.
+```
+The key word arguments are defining the columns and the values.
+
+### Update
+```python
+Person.update("age<18", name="anonymous") # Every person aged less than 18 will be renamed 'anonymous'
+Person.update("id=2", name='Mike', age=24) # only one person is affected, selected here with it's id.
+```
+### Delete
+```python
+Person.delete("id=2") # Mike just been deleted
+Person.delete("age<18") # Every minor persons have been deleted
+
+# remember that behind Silly DB, it is SQL at work, so be careful of what you do:
+Person.delete("1") # every one is deleted
+```
+
+## That's all folks !
+This little tutorial took you far enough for most of the applications one may want to develop. Explore the code on github if you want to understand more about Silly DB, or keep reading this wiki to know more fancy tricks.
