@@ -20,7 +20,7 @@ db = DB(
     base=BASE_DIR,
     file="database/my_db.sqlite3",
     migrations_dir="database/migrations")
-# makes the new migrations, only from the migrations_dir
+# makes the new migrations only, from the migrations_dir
 db.migrate_all()
 ```
 In your database/migrations directory, you will find 2 .sql files, that are the migrations. I wont explain SQL here of course, you will find plenty of ressources on the web.
