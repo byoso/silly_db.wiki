@@ -74,7 +74,7 @@ print(a_cat.id)
 But Selection and SelectionItem objects can also provide a json render:
 ```python
 a_cat_dictionary = a_cat.jsonify()
-all_cats_list_of_dictionary = all_cats.jsonify()
+all_cats_list_of_dictionaries = all_cats.jsonify()
 
 combination_can_be_jsonified_to = cat_owner.jsonify()
 
