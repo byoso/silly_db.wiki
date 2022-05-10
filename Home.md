@@ -7,7 +7,7 @@ It's aim is to allow to create and manage a database very quickly for local appl
 
 ### Some SQL useful ressources
 
-In case you are new to SQL.
+(In case you are new to SQL)
 
 - [SQLite.org](https://www.sqlite.org/index.html)
 
