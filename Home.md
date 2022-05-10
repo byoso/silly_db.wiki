@@ -7,8 +7,6 @@ It's aim is to allow to create and manage a database very quickly for local appl
 
 ### Some SQL useful ressources
 
-(In case you are new to SQL)
-
 - [SQLite.org](https://www.sqlite.org/index.html)
 
 No need to be an expert, the templates provided with plop (see installation) will help you a lot.
