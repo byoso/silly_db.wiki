@@ -52,7 +52,7 @@ db.select() allows you to perform a SELECT SQL query, it also returns a Selectio
 db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
 ```
 
-### Combinating results(more advanced)
+### Combinating results (more advanced)
 ```python
 a_cat = Cat.get_id(2)
 his_owner = Person.get_id(a_cat.owner_id)
