@@ -33,7 +33,7 @@ Cat = db.model("cat")
 Person = db.model("person")
 ```
 ## Queries
-Try this in you main.py, and print the result.
+Try this in your main.py, and print the result.
 
 ### Some simpliest queries
 ```python
