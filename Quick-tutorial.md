@@ -1,4 +1,4 @@
-# First steps tutorial
+
 
 I assume you have installed Silly DB and "ploped" the templates (see ["installation"](https://github.com/byoso/silly_db/wiki/Installation)).
 
