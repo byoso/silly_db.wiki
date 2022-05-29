@@ -1,1 +1,1 @@
-<img src="https://i.goopics.net/60cef4.png" alt="drawing" style="width:50%;"/>
+<img src="https://i.goopics.net/60cef4.png" alt="drawing" width="50"/>
