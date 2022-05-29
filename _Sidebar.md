@@ -1,6 +1,6 @@
 # Overview
 
-[**About**](https://github.com/byoso/silly_db/wiki/About)
+[**Home**](https://github.com/byoso/silly_db/wiki)
 
 [**Installation**](https://github.com/byoso/silly_db/wiki/Installation)
 
