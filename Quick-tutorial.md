@@ -26,7 +26,7 @@ db.migrate_all()
 In your database/migrations directory, you will find 2 .sql files, that are the migrations. I wont explain SQL here of course, you will find plenty of ressources on the web.
 
 ## Creating the models
-The string in argument passed to db.model() refers simply to the name of any sql table created within the migration files.
+The string in argument passed to db.model() refers simply to the name of the sql table created within the migration files.
 
 ```python
 Cat = db.model("cat")
