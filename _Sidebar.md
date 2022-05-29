@@ -1,9 +1,9 @@
 # Overview
 
-[About](https://github.com/byoso/silly_db/wiki)
+[**About**](https://github.com/byoso/silly_db/wiki)
 
-[Installation](https://github.com/byoso/silly_db/wiki/Installation)
+[**Installation**](https://github.com/byoso/silly_db/wiki/Installation)
 
-[Quick tutorial](https://github.com/byoso/silly_db/wiki/Quick-tutorial)
+[**Quick tutorial**](https://github.com/byoso/silly_db/wiki/Quick-tutorial)
 
-[Constraints to respect with Silly DB](https://github.com/byoso/silly_db/wiki/Constraints-to-respect-with-Silly-DB)
+[**Constraints to respect with Silly DB**](https://github.com/byoso/silly_db/wiki/Constraints-to-respect-with-Silly-DB)
