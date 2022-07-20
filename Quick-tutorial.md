@@ -102,4 +102,4 @@ Person.delete("1") # every one is deleted
 ```
 
 ## That's all folks !
-This little tutorial took you far enough for most of the applications one may want to develop. Explore the code on github if you want to understand more about Silly DB, or keep reading this wiki to know more fancy tricks.
+This little tutorial took you far enough for most of the applications one may want to develop. Explore the code on github if you want to understand more about Silly DB.
