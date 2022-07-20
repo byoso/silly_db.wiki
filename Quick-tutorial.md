@@ -49,7 +49,7 @@ A Selection is an iterable collection of SelectionItem
 ### A powerful query with db.select()
 db.select() allows you to perform a SELECT SQL query, it also returns a Selection filled with SelectionItem objects:
 ```python
-db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
+selection = db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
 ```
 
 ### Combinating results (more advanced)
