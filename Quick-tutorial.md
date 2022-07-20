@@ -57,7 +57,7 @@ selection = db.select("cat.id as cat_id, cat.name as pet, person.name as owner F
 a_cat = Cat.get_id(2)
 his_owner = Person.get_id(a_cat.owner_id)
 # combination:
-cat_owner = a_cat.fusion_in("owner", his_owner) # I explain that just down here
+cat_and_owner = a_cat.fusion_in("owner", his_owner) # I explain that just down here
 the_owner_is_now = cat_owner.owner # and it is still a SelectionItem
 ```
 *Explaination*:
