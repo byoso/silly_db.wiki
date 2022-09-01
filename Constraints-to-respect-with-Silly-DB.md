@@ -20,8 +20,6 @@ reserved = [
     jsonify,
     exists,
     order_by,
-    fusion_in,
-    fusion_on,
     remove,
     all,
     filter,
