@@ -52,16 +52,6 @@ db.select() allows you to perform a SELECT SQL query, it also returns a Selectio
 selection = db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
 ```
 
-### Combinating results (more advanced)
-```python
-a_cat = Cat.get_id(2)
-his_owner = Person.get_id(a_cat.owner_id)
-# combination:
-cat_and_owner = a_cat.fusion_in("owner", his_owner) # I explain that just down here
-the_owner_is_now = cat_owner.owner # and it is still a SelectionItem
-```
-*Explaination*:
-something = an_item.fusion_in("the_new_attribute_storing_the_item_to_include", the_item_to_include)
 
 ## Displaying datas from Selection and SelectionItem, attributes or JSON
 The attributes of a SelectionItem are the columns from the database:
