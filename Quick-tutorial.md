@@ -51,7 +51,11 @@ db.select() allows you to perform a SELECT SQL query, it also returns a Selectio
 ```python
 selection = db.select("cat.id as cat_id, cat.name as pet, person.name as owner FROM cat JOIN person ON cat.owner_id=person.id")
 ```
-
+### Selections can be ordered: Selection.order_by(key, reverse=False, case=False)
+By default, the order is not reversed, and not case sensitive.
+```
+ordered_cats = all_cats.order_by('name')
+```
 
 ## Displaying datas from Selection and SelectionItem, attributes or JSON
 The attributes of a SelectionItem are the columns from the database:
