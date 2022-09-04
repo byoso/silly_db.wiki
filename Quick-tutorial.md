@@ -39,10 +39,11 @@ Try this in your main.py, and print the result.
 ```python
 # try to print this, it will give you 'Selection' objects
 all_cats = Cat.all()
+# filter the database
 oldest_persons = Person.filter("age>40") # in DB.filter the condition is exactly what a sql "WHERE <condition>" is.
 # filter a selection
 # this is similar with the built in 'filter' function, where the iterable is implicitly Selection.items:
-oldest_persons.filter(lambda x: x.age > 78)
+filtered_oldest_persons = oldest_persons.filter(lambda x: x.age > 78)
 
 # this will give you a SelectionItem object:
 a_cat = Cat.get_id(2)
