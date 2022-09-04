@@ -39,13 +39,20 @@ Try this in your main.py, and print the result.
 ```python
 # try to print this, it will give you 'Selection' objects
 all_cats = Cat.all()
-# filter the DB.model returns a Selection object
-oldest_persons = Person.filter("age>40") # in model.filter the condition is exactly what a sql "WHERE <condition>" is.
-# filter a Selection object needs a lambda function, and returns another Selection object
-# this is similar with the built in 'filter' function, where the iterable is implicitly Selection.items:
+```
+# filtering the DB.model returns a Selection object
+in model.filter the condition is exactly what a sql "WHERE <condition>" is.
+```python
+oldest_persons = Person.filter("age>40") 
+```
+# filtering a Selection object needs a lambda function, and returns another Selection object
+this is similar with the built in 'filter' function, where the iterable is implicitly Selection.items:
+```python
 filtered_oldest_persons = oldest_persons.filter(lambda x: x.age > 78)
+```
 
-# this will give you a SelectionItem object:
+# Get a SelectionItem object from a model:
+```python
 a_cat = Cat.get_id(2)
 ```
 A Selection is an iterable collection of SelectionItem
