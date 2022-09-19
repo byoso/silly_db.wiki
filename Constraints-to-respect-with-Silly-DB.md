@@ -5,4 +5,4 @@
 ### When creating your database, respect this 2 rules:
 
 - Every table in the database must have a primary key called "id"
-- The tables of your database must NOT use one of this reserved words as an attribute: 'sil'
+- The tables of your database must NOT use one of this reserved words as column name: 'sil'
