@@ -38,12 +38,14 @@ Try this in your main.py, and print the result.
 ### Some simpliest queries
 ```python
 ### try to print this, it will give you 'Selection' objects
-all_cats = Cat.all()
+all_cats = Cat.sil.all()
 ```
+***Note that every method of a models begins with '.sil', and then the actual method. This affects only the Models, not the other objects.***
+
 ### filtering the DB.model returns a Selection object
 in model.filter the condition is exactly what a sql "WHERE <condition>" is.
 ```python
-oldest_persons = Person.filter("age>40") 
+oldest_persons = Person.sil.filter("age>40") 
 ```
 ### filtering a Selection object needs a lambda function, and returns another Selection object
 this is similar with the built in 'filter' function, where the iterable is implicitly Selection.items:
@@ -53,7 +55,7 @@ filtered_oldest_persons = oldest_persons.filter(lambda x: x.age > 78)
 
 ### Get a SelectionItem object from a model:
 ```python
-a_cat = Cat.get_id(2)
+a_cat = Cat.sil.get_id(2)
 ```
 A Selection is an iterable collection of SelectionItem
 
@@ -88,22 +90,22 @@ combination_can_be_jsonified_to = cat_owner.jsonify()
 
 ### Create
 ```python
-Person.insert(name="Vanina", age=12) # doesn't need the 'id' as we defined it as NOT NULL AUTOINCREMENT PRIMARY KEY in the migration files.
+Person.sil.insert(name="Vanina", age=12) # doesn't need the 'id' as we defined it as NOT NULL AUTOINCREMENT PRIMARY KEY in the migration files.
 ```
 The key word arguments are defining the columns and the values.
 
 ### Update
 ```python
-Person.update("age<18", name="anonymous") # Every person aged less than 18 will be renamed 'anonymous'
-Person.update("id=2", name='Mike', age=24) # only one person is affected, selected here with it's id.
+Person.sil.update("age<18", name="anonymous") # Every person aged less than 18 will be renamed 'anonymous'
+Person.sil.update("id=2", name='Mike', age=24) # only one person is affected, selected here with it's id.
 ```
 ### Delete
 ```python
-Person.delete("id=2") # Mike just been deleted
-Person.delete("age<18") # Every minor persons have been deleted
+Person.sil.delete("id=2") # Mike just been deleted
+Person.sil.delete("age<18") # Every minor persons have been deleted
 
 # remember that behind Silly DB, it is SQL at work, so be careful of what you do:
-Person.delete("1") # every one is deleted
+Person.sil.delete("1") # every one is deleted
 ```
 
 ## That's all folks !
