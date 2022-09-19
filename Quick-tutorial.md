@@ -40,7 +40,7 @@ Try this in your main.py, and print the result.
 ### try to print this, it will give you 'Selection' objects
 all_cats = Cat.sil.all()
 ```
-***Note that every method of a models begins with '.sil', and then the actual method. This affects only the Models, not the other objects.***
+***Note that every method of a models begins with '.sil' (for SillyModel Instructions Level), and then the actual method. This affects only the Models, not the other objects.***
 
 ### filtering the DB.model returns a Selection object
 in model.filter the condition is exactly what a sql "WHERE <condition>" is.
