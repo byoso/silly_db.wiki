@@ -83,8 +83,6 @@ But Selection and SelectionItem objects can also provide a json render:
 a_cat_dictionary = a_cat.jsonify()
 all_cats_list_of_dictionaries = all_cats.jsonify()
 
-combination_can_be_jsonified_to = cat_owner.jsonify()
-
 ```
 ## Create, Update, Delete items in the database
 
